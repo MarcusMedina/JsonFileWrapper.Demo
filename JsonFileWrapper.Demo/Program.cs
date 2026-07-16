@@ -1,53 +1,47 @@
-using System;
-using MarcusMedina.JsonFileWrapper;
+using MarcusMedina.IO.JsonFile;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
-Divider("JsonFileWrapper Demo");
-Intro();
+Divider("JsonFile Demo – Save & Load with style");
 
-Demo1();
-Demo2();
-Demo3();
-FinalDemo();
+var filename = "heroes";
 
-Divider("DEMO COMPLETE – Check out the NuGet package!");
+Console.WriteLine($"Creating JsonFile<{typeof(List<string>).Name}> with filename '{filename}'");
+Console.WriteLine("Data persists automatically on Dispose.\n");
+
+// JsonFile<T> loads on construction, saves on Dispose
+using (var file = new JsonFile<List<string>>(filename))
+{
+    // Auto-loads from heroes.json (or creates new List<string> if missing)
+    file.Data ??= [];
+    file.Data.Add("Marcus");
+    file.Data.Add("Lyra");
+    file.Data.Add("Clara");
+
+    Console.WriteLine("Heroes added:");
+    foreach (var hero in file.Data)
+        Console.WriteLine($" - {hero}");
+}
+
+// After Dispose, data is saved to heroes.json
+Console.WriteLine("\nSaved to heroes.json ✓");
+
+// Load back using implicit conversion
+using var reloaded = new JsonFile<List<string>>(filename);
+List<string> heroes = reloaded; // implicit conversion to T
+
+Console.WriteLine("\nReloaded heroes:");
+foreach (var hero in heroes)
+    Console.WriteLine($" - {hero}");
+
+// Cleanup demo file
+File.Delete("heroes.json");
+Console.WriteLine("\nCleaned up heroes.json ✓");
+
+Divider("DEMO COMPLETE – JsonFile<T> handles load/save automatically!");
 
 void Divider(string title)
 {
     Console.WriteLine("\n=============================================");
     Console.WriteLine(" " + title);
     Console.WriteLine("=============================================\n");
-}
-
-void Intro()
-{
-    Console.WriteLine("Welcome! Watch the package functionality unfold.\n");
-}
-
-void Demo1()
-{
-    Divider("Feature 1 - Demo");
-    // TODO: Add demo code here
-    Console.WriteLine("Feature 1 demonstration");
-}
-
-void Demo2()
-{
-    Divider("Feature 2 - Demo");
-    // TODO: Add demo code here
-    Console.WriteLine("Feature 2 demonstration");
-}
-
-void Demo3()
-{
-    Divider("Feature 3 - Demo");
-    // TODO: Add demo code here
-    Console.WriteLine("Feature 3 demonstration");
-}
-
-void FinalDemo()
-{
-    Divider("Grand Finale");
-    // TODO: Show off complex usage
-    Console.WriteLine("Advanced functionality demonstration");
 }

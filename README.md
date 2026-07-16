@@ -1,44 +1,42 @@
-# 🎮 JsonFileWrapper Demo – Interactive Showcase
+# JsonFile Demo – Save & Load with style
 
-> _"Showcase for MarcusMedina.JsonFileWrapper"_
+> _"JSON persistence made simple – one class, no boilerplate."_
 
-[![NuGet Version](https://img.shields.io/nuget/v/MarcusMedina.JsonFileWrapper.svg?label=NuGet%20Version&color=blue)](https://www.nuget.org/packages/MarcusMedina.JsonFileWrapper)
-[![NuGet Downloads](https://img.shields.io/nuget/dt/MarcusMedina.JsonFileWrapper.svg?label=Downloads&color=brightgreen)](https://www.nuget.org/packages/MarcusMedina.JsonFileWrapper)
-[![.NET Target](https://img.shields.io/badge/.NET-8.0-blueviolet?logo=dotnet)](https://dotnet.microsoft.com/)
+[![NuGet Version](https://img.shields.io/nuget/v/MarcusMedina.IO.JsonFile.svg?label=NuGet%20Version&color=blue)](https://www.nuget.org/packages/MarcusMedina.IO.JsonFile)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/MarcusMedina.IO.JsonFile.svg?label=Downloads&color=brightgreen)](https://www.nuget.org/packages/MarcusMedina.IO.JsonFile)
+[![.NET Target](https://img.shields.io/badge/.NET-10.0-blueviolet?logo=dotnet)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
-## 🧠 About the Demo
+## About the Demo
 
-**JsonFileWrapper Demo** is a fully runnable demonstration built with
-[`MarcusMedina.JsonFileWrapper`](https://www.nuget.org/packages/MarcusMedina.JsonFileWrapper).
+This demo shows how to use `MarcusMedina.IO.JsonFile.JsonFile<T>` to persist data:
 
-This demo showcases:
-
-- **Feature 1** – Description
-- **Feature 2** – Description
-- **Feature 3** – Description
+- **Auto-load** on construction
+- **Auto-save** on Dispose
+- **Implicit conversion** to your data type
+- **Backup files** on every save (`.bak`)
 
 Everything runs automatically — no input required.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1️⃣ Create the project
+### 1. Create the project
 
 ```bash
-dotnet new console -n JsonFileWrapperDemo
-cd JsonFileWrapperDemo
-dotnet add package MarcusMedina.JsonFileWrapper --version 1.0.0
+dotnet new console -n JsonFileDemo
+cd JsonFileDemo
+dotnet add package MarcusMedina.IO.JsonFile --version 4.0.0
 ```
 
-### 2️⃣ Add the demo code
+### 2. Add the demo code
 
-Copy [`Program.cs`](JsonFileWrapper.Demo/Program.cs) from this repository.
+Copy `Program.cs` from this repository.
 
-### 3️⃣ Run it
+### 3. Run it
 
 ```bash
 dotnet run
@@ -46,31 +44,19 @@ dotnet run
 
 ---
 
-## 🧩 Play Online
+## Under the Hood
 
-| Platform | Link | Notes |
-|----------|------|-------|
-| ▶️ [Run on Replit](https://replit.com/) | Upload or paste code | Full console |
-| ⚡ [.NET Fiddle](https://dotnetfiddle.net/) | TBD | In-browser demo |
-| 🧪 [NuGet Package](https://www.nuget.org/packages/MarcusMedina.JsonFileWrapper) | Official package | Documentation |
-
----
-
-## 🧱 Under the Hood
-
-| Feature | Implementation |
-|---------|---------------|
-| Framework | .NET 8.0 |
-| Library | [MarcusMedina.JsonFileWrapper](https://www.nuget.org/packages/MarcusMedina.JsonFileWrapper) |
-| Code Style | C# 12, Nullable Enabled |
-| License | MIT © Marcus Ackre Medina |
+| Feature   | Implementation                                                                |
+|-----------|-------------------------------------------------------------------------------|
+| Framework | .NET 10.0                                                                     |
+| Library   | [MarcusMedina.IO.JsonFile v4.0.0](https://www.nuget.org/packages/MarcusMedina.IO.JsonFile) |
+| Code Style| C# 14, Nullable Enabled                                                       |
+| License   | MIT © Marcus Ackre Medina                                                     |
 
 ---
 
-## ❤️ Credits
+## Credits
 
 Created by **Marcus Medina**
-
----
 
 > _"Great packages deserve great demos."_
