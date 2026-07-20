@@ -7,6 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MarcusMedina.IO.JsonFile" Version="4.0.0" />
+    <PackageReference Include="MarcusMedina.IO.JsonFile" Version="4.0.1" />
   </ItemGroup>
 </Project>
